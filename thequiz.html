@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        color: #333;
+    }
+
+    .card {
+        background: #fff;
+        width: 90%;
+        max-width: 400px;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        color: #ff4f81;
+    }
+
+    button {
+        margin: 10px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4f81;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .msg {
+        margin-top: 15px;
+        font-weight: bold;
+        color: green;
+    }
+
+    .no-btn {
+        background: #999;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p class="msg" id="message"></p>
+</div>
+
+<script>
+const quiz = [
+    {
+        q: "What makes my heart skip a beat? ❤️",
+        options: ["Coffee", "You", "Sleep"],
+        answer: "You"
+    },
+    {
+        q: "What day is perfect for love? 💕",
+        options: ["Monday", "Valentine's Day", "Random Day"],
+        answer: "Valentine's Day"
+    },
+    {
+        q: "Who is the cutest person ever? 😍",
+        options: ["Me", "You", "Both"],
+        answer: "You"
+    },
+    {
+        q: "Will you be my Valentine? 💘",
+        options: ["Yes 💖", "No 🙃"],
+        answer: "Yes 💖",
+        final: true
+    }
+];
+
+let current = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const msgEl = document.getElementById("message");
+
+function loadQuestion() {
+    msgEl.innerText = "";
+    optionsEl.innerHTML = "";
+
+    const q = quiz[current];
+    questionEl.innerText = q.q;
+
+    q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+
+        if (q.final && opt.includes("No")) {
+            btn.classList.add("no-btn");
+            btn.onmouseover = () => {
+                btn.style.left = Math.random() * 150 - 75 + "px";
+                btn.style.top = Math.random() * 100 - 50 + "px";
+            };
+        } else {
+            btn.onclick = () => checkAnswer(opt);
+        }
+
+        optionsEl.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    if (selected === quiz[current].answer) {
+        msgEl.style.color = "green";
+        msgEl.innerText = "Correct! 😘 Moving ahead...";
+        setTimeout(() => {
+            current++;
+            loadQuestion();
+        }, 1200);
+    } else {
+        msgEl.style.color = "red";
+        msgEl.innerText = "Ayyoo wrong da 😜 Try again!";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
